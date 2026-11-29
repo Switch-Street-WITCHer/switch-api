@@ -11823,12 +11823,6 @@
             "title": "Created At",
             "description": "Datetime when the company was created."
           },
-          "copilot_config": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "Copilot Config",
-            "description": "Copilot configuration associated with the company."
-          },
           "updated_at": {
             "type": [
               "string",
@@ -11880,7 +11874,6 @@
           "slug",
           "name",
           "created_at",
-          "copilot_config",
           "case_studies"
         ],
         "title": "CompanyPublic",
@@ -17397,7 +17390,6 @@
             "case_studies": [],
             "company": {
               "case_studies": [],
-              "copilot_config": {},
               "created_at": "2026-03-01T09:00:00Z",
               "name": "Acme Mobility",
               "payer": "acme-mobility",
