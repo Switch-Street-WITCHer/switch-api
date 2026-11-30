@@ -1,1 +1,3 @@
-update-spec.sh
+node_modules/
+.mintlify/
+.DS_Store

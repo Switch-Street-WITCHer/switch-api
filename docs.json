@@ -1,0 +1,75 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "SWITCH",
+  "description": "SWITCH API reference and guides: forecasts, fleet operations, routing, analytics, and Myles in your AI assistant.",
+  "colors": {
+    "primary": "#131110",
+    "light": "#FAFAF4",
+    "dark": "#131110"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#131110"
+    }
+  },
+  "fonts": {
+    "family": "Roboto"
+  },
+  "logo": {
+    "light": "/logo/switch-wordmark-ink.svg",
+    "dark": "/logo/switch-wordmark-white.png",
+    "href": "https://getswitch.io"
+  },
+  "favicon": "/favicon.png",
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Open SWITCH",
+      "href": "https://copilot.getswitch.io"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["index"]
+          }
+        ],
+        "openapi": "api-reference/openapi.json"
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Myles",
+            "pages": ["guides/myles-mcp"]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": ["curl", "python", "javascript", "go"],
+      "defaults": "required",
+      "prefill": true
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"]
+  },
+  "footer": {
+    "socials": {
+      "website": "https://getswitch.io",
+      "linkedin": "https://www.linkedin.com/company/14072408/"
+    }
+  }
+}
