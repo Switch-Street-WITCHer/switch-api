@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://api.getswitch.io",
-      "description": "Production"
+      "url": "https://stage-api.getswitch.io",
+      "description": "Stage"
     }
   ],
   "tags": [
@@ -76,7 +76,7 @@
           "API Keys"
         ],
         "summary": "List API Keys",
-        "description": "The API keys you created, 10 per page by default (`size` up to 50). Only your own keys are listed, and never the key string itself. Filter by name, id, expiry or creation time, search by name, or by scope (`authscope__*`). `order_by` (for example `[\"-created_at\"]`), `uuid__in` and `name__in` are lists and are read from a JSON body, not the query string.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in the Copilot (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot read API keys\n- **422**: Invalid filter parameters\n\n**Required Auth Scopes:**\n- `api_keys:read`",
+        "description": "The API keys you created, 10 per page by default (`size` up to 50). Only your own keys are listed, and never the key string itself. Filter by name, id, expiry or creation time, search by name, or by scope (`authscope__*`). `order_by` (for example `[\"-created_at\"]`), `uuid__in` and `name__in` are lists and are read from a JSON body, not the query string.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in Myles (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot read API keys\n- **422**: Invalid filter parameters\n\n**Required Auth Scopes:**\n- `api_keys:read`",
         "operationId": "list_api_keys",
         "security": [
           {
@@ -388,7 +388,7 @@
           "API Keys"
         ],
         "summary": "Create API Key",
-        "description": "Create an API key for yourself. The response carries the key string in `key`: it is shown **only once**, so store it safely right away; later calls return the key's details but never the key again. Send it as `Authorization: Bearer <key>`.\n\n- `exp`: when the key expires, at most 365 days ahead; omitted, the key lasts 365 days.\n- `narrowing`: optional cap per resource (`{resource: level}`, levels `none`, `read`, `use`, `manage`); the key then acts with the lower of the cap and your own level. Omitted, the key acts with your permissions.\n- `auth_scopes`: legacy scope list, kept for older clients; prefer `narrowing`.\n\nCreate keys while signed in (for example from the Copilot): a request authenticated with an API key cannot create another key.\n\n**Failure Modes:**\n- **400**: `Invalid scopes: ...` when `auth_scopes` asks for a scope you do not hold\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot manage API keys, or the request is authenticated with an API key\n- **422**: `config_invalid` when `exp` is in the past or more than 365 days ahead, or `narrowing` names an unknown resource or level or goes above your own level; or an invalid body\n\n**Required Auth Scopes:**\n- `api_keys:write`",
+        "description": "Create an API key for yourself. The response carries the key string in `key`: it is shown **only once**, so store it safely right away; later calls return the key's details but never the key again. Send it as `Authorization: Bearer <key>`.\n\n- `exp`: when the key expires, at most 365 days ahead; omitted, the key lasts 365 days.\n- `narrowing`: optional cap per resource (`{resource: level}`, levels `none`, `read`, `use`, `manage`); the key then acts with the lower of the cap and your own level. Omitted, the key acts with your permissions.\n- `auth_scopes`: legacy scope list, kept for older clients; prefer `narrowing`.\n\nCreate keys while signed in (for example from Myles): a request authenticated with an API key cannot create another key.\n\n**Failure Modes:**\n- **400**: `Invalid scopes: ...` when `auth_scopes` asks for a scope you do not hold\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot manage API keys, or the request is authenticated with an API key\n- **422**: `config_invalid` when `exp` is in the past or more than 365 days ahead, or `narrowing` names an unknown resource or level or goes above your own level; or an invalid body\n\n**Required Auth Scopes:**\n- `api_keys:write`",
         "operationId": "create_api_key",
         "security": [
           {
@@ -443,7 +443,7 @@
           "API Keys"
         ],
         "summary": "Get API Key",
-        "description": "One of your API keys: name, expiry, creation time and scopes. The key string itself is never returned.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in the Copilot (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot read API keys\n- **404**: `API key not found` when no key of yours has this id\n\n**Required Auth Scopes:**\n- `api_keys:read`",
+        "description": "One of your API keys: name, expiry, creation time and scopes. The key string itself is never returned.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in Myles (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot read API keys\n- **404**: `API key not found` when no key of yours has this id\n\n**Required Auth Scopes:**\n- `api_keys:read`",
         "operationId": "get_api_key",
         "security": [
           {
@@ -499,7 +499,7 @@
           "API Keys"
         ],
         "summary": "Delete API Key",
-        "description": "Delete one of your API keys. It stops working immediately and this cannot be undone. Returns the deleted key's details.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in the Copilot (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot manage API keys\n- **404**: `API key not found` when no key of yours has this id\n\n**Required Auth Scopes:**\n- `api_keys:write`",
+        "description": "Delete one of your API keys. It stops working immediately and this cannot be undone. Returns the deleted key's details.\n\nAPI keys authenticate scripts and integrations as you: send one as `Authorization: Bearer <key>`. A key acts with your permissions (or fewer, when created with `narrowing`) and stops working when it expires or is deleted. Create keys in Myles (Settings → API keys) or with `POST /auth/api-keys`.\n\n**Failure Modes:**\n- **401**: Token is missing, invalid, expired or revoked\n- **403**: `access_denied` when your role cannot manage API keys\n- **404**: `API key not found` when no key of yours has this id\n\n**Required Auth Scopes:**\n- `api_keys:write`",
         "operationId": "delete_api_key",
         "security": [
           {
@@ -18143,7 +18143,7 @@
           "provider": {
             "type": "string",
             "title": "Provider",
-            "description": "Fleet the vehicle belongs to; the Copilot sends your company slug."
+            "description": "Fleet the vehicle belongs to; Myles sends your company slug."
           },
           "address": {
             "type": [
@@ -27577,7 +27577,7 @@
       "HTTPBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "An API key, sent as `Authorization: Bearer <key>`. Create one in the SWITCH Copilot under **Settings → API keys** (needs the API keys permission in your company), or with `POST /auth/api-keys`. The key is shown once, at creation."
+        "description": "An API key, sent as `Authorization: Bearer <key>`. Create one in Myles under **Settings → API keys** (needs the API keys permission in your company), or with `POST /auth/api-keys`. The key is shown once, at creation."
       }
     }
   }
