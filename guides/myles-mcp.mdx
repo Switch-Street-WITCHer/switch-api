@@ -1,17 +1,17 @@
 ---
-title: "Myles in your AI assistant"
+title: "Myles in your AI tools"
 sidebarTitle: "Myles over MCP"
 description: "Connect Claude, ChatGPT, Cursor, VS Code or any MCP client to Myles and ask about your fleet without leaving your tools."
 ---
 
-Myles is the SWITCH assistant for your fleet. Through the **Model Context Protocol (MCP)** you can ask Myles from the AI tools you already use, and get the same answers as in the SWITCH Copilot chat: data and analytics, forecasts, live status, operations and your connected integrations.
+Myles is the SWITCH AI Agent for your fleet. Through the **Model Context Protocol (MCP)** you can ask Myles from the AI tools you already use, and get the same answers as in the Myles chat: data and analytics, forecasts, live status, operations and your connected integrations.
 
 You sign in with your SWITCH account: there is no API key to copy.
 
 ## Before you start
 
-- A **SWITCH account**, the one you use for the [SWITCH Copilot](https://copilot.getswitch.io).
-- **Myles in other AI tools** turned on for your company. A company admin turns it on in the Copilot settings; if it is off, Myles answers *"Myles over MCP is not enabled for this company"*.
+- A **SWITCH account**, the one you use for [Myles](https://copilot.getswitch.io).
+- **Myles in other AI tools** turned on for your company. A company admin turns it on in the Myles settings; if it is off, Myles answers *"Myles over MCP is not enabled for this company"*.
 - An AI tool that supports remote MCP servers with sign-in (OAuth). All the tools below do.
 
 The server address is the same for every tool:
@@ -109,7 +109,7 @@ https://api.getswitch.io/mcp
         Start the server. VS Code asks to sign in: allow it, sign in to SWITCH and click **Allow**.
       </Step>
       <Step title="Ask">
-        In Copilot Chat agent mode, enable the `switch-myles` tools and ask your question.
+        In GitHub Copilot Chat agent mode, enable the `switch-myles` tools and ask your question.
       </Step>
     </Steps>
   </Tab>
@@ -128,41 +128,41 @@ https://api.getswitch.io/mcp
 
 ## What Myles can do
 
-Your AI tool sees two tools. You don't call them yourself: ask in plain language and your assistant uses them.
+Your AI tool sees two tools. You don't call them yourself: ask in plain language and your AI tool uses them.
 
 ### `ask_myles`
 
-Asks Myles a question and returns the full answer, with links to any files Myles produced (they open in the SWITCH Copilot).
+Asks Myles a question and returns the full answer, with links to any files Myles produced (they open in Myles).
 
 | Parameter | Description |
 | --- | --- |
 | `query` | Your question. |
-| `session_id` | Continue an earlier conversation. Every answer ends with `session_id: <id>`; assistants pass it back on their own. |
+| `session_id` | Continue an earlier conversation. Every answer ends with `session_id: <id>`; AI tools pass it back on their own. |
 | `model_tier` | `fast` (default) or `deep`: the strongest model, about 3× the credits. |
 | `thinking_effort` | `low`, `medium` (default) or `high`. More effort thinks longer and uses more credits. |
 
-If you don't set `model_tier` or `thinking_effort`, Myles uses your saved choice from the Copilot. If your company has turned the model selector off, the defaults are used.
+If you don't set `model_tier` or `thinking_effort`, Myles uses your saved choice in Myles. If your company has turned the model selector off, the defaults are used.
 
 ### `confirm_myles_action`
 
 Some actions change things in your fleet or in your connected tools, for example an action Myles would run in one of your connected integrations. Myles never runs them on its own: the answer ends with an **Action awaiting confirmation** section describing exactly what would happen.
 
-Your assistant should then ask you. When you approve or refuse, it calls `confirm_myles_action`, and Myles reports what actually happened.
+Your AI tool should then ask you. When you approve or refuse, it calls `confirm_myles_action`, and Myles reports what actually happened.
 
 ## Credits and limits
 
-- Answers use your company's SWITCH credits exactly like the Copilot chat; `deep` and higher thinking effort cost more.
+- Answers use your company's SWITCH credits exactly like the Myles chat; `deep` and higher thinking effort cost more.
 - Each person can have **2** answers running at once, and each company **4**. Beyond that Myles answers `too_many_turns`: wait for the other answer to finish.
 - An answer can take up to **5 minutes**. Long questions show progress in tools that display it.
-- Conversations started from your AI tool appear in your Copilot history, so you can continue them there.
+- Conversations started from your AI tool appear in your Myles history, so you can continue them there.
 
 ## Troubleshooting
 
 | Message | What to do |
 | --- | --- |
 | Sign-in loop or `401` | Disconnect the connector and connect again; make sure you sign in with your SWITCH account. |
-| `access_denied: Myles over MCP is not enabled for this company` | Ask your company admin to turn on **Myles in other AI tools** in the Copilot settings. |
+| `access_denied: Myles over MCP is not enabled for this company` | Ask your company admin to turn on **Myles in other AI tools** in the Myles settings. |
 | `too_many_turns` | You (or your company) already have answers running. Wait and ask again. |
 | `account_inactive` | Your SWITCH account is deactivated. Contact your company admin. |
-| Out of credits | Top up or upgrade in the Copilot under **Billing**. |
+| Out of credits | Top up or upgrade in Myles under **Billing**. |
 | The tool times out before Myles answers | Ask a narrower question, or raise the tool's MCP timeout if it has one (answers can take up to 5 minutes). |

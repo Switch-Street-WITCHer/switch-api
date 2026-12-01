@@ -3,7 +3,7 @@ title: "Introduction"
 description: "Call SWITCH forecasts, fleet operations, routing and analytics from your own systems."
 ---
 
-The SWITCH API is the same engine behind the SWITCH Copilot, available over plain HTTPS and JSON. Use it to:
+The SWITCH API is the same engine behind Myles, available over plain HTTPS and JSON. Use it to:
 
 - **Forecast demand** per zone and time window.
 - **Balance your fleet**: find imbalances, get rebalancing suggestions and generated tasks.
@@ -28,7 +28,7 @@ curl https://api.getswitch.io/auth/me \
   -H "Authorization: Bearer $SWITCH_API_KEY"
 ```
 
-To create a key, open the [SWITCH Copilot](https://copilot.getswitch.io), go to **Settings → API keys** and create a new key. You need the API keys permission in your company; ask your company admin if you don't see the tab. The key is shown **once**: store it in a secret manager, never in source code.
+To create a key, open [Myles](https://copilot.getswitch.io), go to **Settings → API keys** and create a new key. You need the API keys permission in your company; ask your company admin if you don't see the tab. The key is shown **once**: store it in a secret manager, never in source code.
 
 A key acts as the user who created it, with that user's permissions and company data. Revoke a key from the same page (or with [`DELETE /auth/api-keys/{uuid}`](/api-reference/api-keys/delete-api-key)) as soon as you no longer need it.
 
@@ -50,6 +50,6 @@ The API uses standard HTTP status codes. Error bodies are JSON with a `detail` f
 
 Requests are limited per user, by default **30 requests per minute**; some endpoints have tighter limits. Above the limit the API answers `429`. Spread batch jobs over time and retry `429` and `5xx` responses with exponential backoff.
 
-## Using an AI assistant?
+## Using AI tools?
 
-You can also ask Myles, the SWITCH assistant, from Claude, ChatGPT, Cursor and other AI tools, without writing code. See [Myles in your AI assistant](/guides/myles-mcp).
+You can also ask Myles, the SWITCH AI Agent, from Claude, ChatGPT, Cursor and other AI tools, without writing code. See [Myles in your AI tools](/guides/myles-mcp).
