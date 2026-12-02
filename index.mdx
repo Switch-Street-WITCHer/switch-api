@@ -1,7 +1,20 @@
 ---
 title: "Introduction"
-description: "Call SWITCH forecasts, fleet operations, routing and analytics from your own systems."
+description: "Use SWITCH forecasts, fleet operations, routing and analytics from your AI tools or your own systems."
 ---
+
+You can use SWITCH from your own tools in two ways. Pick the one that fits what you want to do:
+
+<CardGroup cols={2}>
+  <Card title="Ask Myles from your AI tools" icon="sparkles" href="/guides/myles-mcp">
+    Ask questions about your fleet from Claude, ChatGPT, Cursor and other AI tools, without writing code. You sign in with your SWITCH account.
+  </Card>
+  <Card title="Build with the API" icon="code" href="#base-url">
+    Connect your own systems and automate your work over HTTPS and JSON, with an API key.
+  </Card>
+</CardGroup>
+
+## The SWITCH API
 
 The SWITCH API is the same engine behind Myles, available over plain HTTPS and JSON. Use it to:
 
@@ -49,7 +62,3 @@ The API uses standard HTTP status codes. Error bodies are JSON with a `detail` f
 ## Rate limits
 
 Requests are limited per user, by default **30 requests per minute**; some endpoints have tighter limits. Above the limit the API answers `429`. Spread batch jobs over time and retry `429` and `5xx` responses with exponential backoff.
-
-## Using AI tools?
-
-You can also ask Myles, the SWITCH AI Agent, from Claude, ChatGPT, Cursor and other AI tools, without writing code. See [Myles in your AI tools](/guides/myles-mcp).
