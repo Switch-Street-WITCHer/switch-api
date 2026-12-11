@@ -25790,7 +25790,7 @@
               "null"
             ],
             "title": "Status",
-            "description": "Current status of the vehicle, e.g., 'available', 'in-use'"
+            "description": "Current status of the vehicle, e.g., 'available', 'in_use'"
           },
           "zone_id": {
             "type": "string",
@@ -26150,7 +26150,7 @@
               "null"
             ],
             "title": "Status",
-            "description": "Current status of the vehicle, e.g., 'available', 'in-use'"
+            "description": "Current status of the vehicle, e.g., 'available', 'in_use'"
           }
         },
         "type": "object",
